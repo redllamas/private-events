@@ -23,8 +23,28 @@
   </head>
 
   <body>
+    <nav>
+        <% if user_signed_in? %>
+          Signed in as <%= current_user.email %> |
+          <%= button_to 'Log out', destroy_user_session_path, method: :delete, class: "inline-block text-blue-600 hover:text-blue-800" %>
+        <% else %>
+          <%= link_to 'Sign up', new_user_registration_path %> |
+          <%= link_to 'Log in', new_user_session_path %>
+        <% end %>
+          <%= link_to 'Home', root_path %> |
+          <%= link_to 'Events', events_path %>
+              <% if user_signed_in? %>
+          | <%= link_to 'New Event', new_event_path %>
+        <% end %>
+          
+    </nav>
     <main class="container mx-auto mt-28 px-5 flex">
+      
+      <% if alert.present? %>
+        <p class="py-2 px-3 bg-red-50 mb-5 text-red-500 font-medium rounded-md" id="alert"><%= alert %></p>
+      <% end %>
       <%= yield %>
     </main>
   </body>
 </html>
+  
